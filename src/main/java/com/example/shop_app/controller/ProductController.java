@@ -19,6 +19,7 @@ import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 @RestController
@@ -28,7 +29,7 @@ public class ProductController {
     
     private final ProductService productService;
 
-    @Operation(summary = "상품 생성")
+    @Operation(summary = "상품 등록")
     @PostMapping
     public ResponseEntity<ProductResponse> createProduct(@RequestBody ProductCreateRequest request) {
         ProductResponse response = productService.createProduct(request);
@@ -68,6 +69,13 @@ public class ProductController {
     public ResponseEntity<DeleteResponse> deleteProduct(@PathVariable("productId") Long productId) {
         productService.deleteProduct(productId);
         DeleteResponse response = new DeleteResponse("상품이 성공적으로 삭제되었습니다.");
+        return ResponseEntity.ok(response);
+    }
+
+    @Operation(summary = "상품명 검색")
+    @GetMapping("/search")
+    public ResponseEntity<List<ProductResponse>> searchProducts(@RequestParam("keyword") String keyword) {
+        List<ProductResponse> response = productService.searchProducts(keyword);
         return ResponseEntity.ok(response);
     }
 }

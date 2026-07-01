@@ -7,7 +7,7 @@ import lombok.NoArgsConstructor;
 @NoArgsConstructor
 public class ProductCreateRequest {
     
-    private Long SellerId;
+    private Long sellerId;
     private String name;
     private String description;
     private int price;

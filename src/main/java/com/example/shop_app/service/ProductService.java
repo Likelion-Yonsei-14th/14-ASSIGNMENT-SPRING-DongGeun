@@ -40,7 +40,14 @@ public class ProductService {
     }
 
     public List<ProductResponse> getAllProducts() {
-        return productRepository.findByNameContainingOrderByCreatedAtDesc()
+        return productRepository.findAllByOrderByCreatedAtDesc()
+            .stream()
+            .map(ProductResponse::from)
+            .toList();
+    }
+
+    public List<ProductResponse> searchProducts(String keyword) {
+        return productRepository.findByNameContainingOrderByCreatedAtDesc(keyword)
             .stream()
             .map(ProductResponse::from)
             .toList();
